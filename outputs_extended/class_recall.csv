@@ -1,0 +1,7 @@
+Model,Class,Original recall (%),Shifted recall (%),Drop (pp)
+FCNN,T-shirt/top,89.7,75.0,14.700000000000003
+FCNN,Shirt,79.4,21.8,57.60000000000001
+FCNN,Ankle boot,99.9,99.9,0.0
+CNN,T-shirt/top,91.5,67.5,24.0
+CNN,Shirt,81.4,38.5,42.900000000000006
+CNN,Ankle boot,99.8,99.9,-0.10000000000000853

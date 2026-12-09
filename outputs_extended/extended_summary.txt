@@ -1,0 +1,8 @@
+Extended experiment summary
+CNN: largest mean directional drop = Right (28.79 pp).
+FCNN: largest mean directional drop = Left (31.88 pp).
+CNN: largest class recall drop = Shirt (42.90 pp).
+FCNN: largest class recall drop = Shirt (57.60 pp).
+Paired bootstrap: FCNN minus CNN drop = 1.83 pp; 95% interval [0.40, 3.27] pp.
+CNN: augmentation changed clean accuracy by -0.53 pp, right-3px accuracy by +24.73 pp, and mean shifted accuracy by +10.24 pp.
+FCNN: augmentation changed clean accuracy by -0.30 pp, right-3px accuracy by +25.37 pp, and mean shifted accuracy by +16.30 pp.

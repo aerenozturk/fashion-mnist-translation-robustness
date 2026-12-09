@@ -1,0 +1,5 @@
+Architecture,Condition,Clean accuracy (%)_new,Right 3px accuracy (%)_new,Mean shifted accuracy (%)_new,Clean accuracy (%)_previous,Right 3px accuracy (%)_previous,Mean shifted accuracy (%)_previous,Clean accuracy (%) difference,Right 3px accuracy (%) difference,Mean shifted accuracy (%) difference
+FCNN,Control,89.86666666666666,60.766666666666666,65.175,89.86666666666666,60.766666666666666,65.175,0.0,0.0,0.0
+FCNN,Augmented,89.56666666666668,86.13333333333333,81.47638888888889,89.56666666666668,86.13333333333333,81.47638888888889,0.0,0.0,0.0
+CNN,Control,91.7,62.96666666666667,71.94444444444444,91.7,62.96666666666667,71.94444444444444,0.0,0.0,0.0
+CNN,Augmented,91.16666666666666,87.7,82.1875,91.16666666666666,87.7,82.1875,0.0,0.0,0.0
