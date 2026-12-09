@@ -1,0 +1,3 @@
+Seed,Architecture,Condition,Budget,Parameters,Epochs run,Best epoch,Training time (s),Best validation loss,Best-epoch validation accuracy (%),Clean accuracy (%),Right 3px accuracy (%),Right 3px drop (pp),Mean shifted accuracy (%),Worst shifted accuracy (%),Mean prediction change (%)
+42,CNN_GAP,Control,Short,315,10,10,18.38847044799968,0.5168693661689758,79.97221946716309,80.0,79.53333333333333,0.46666666666666856,74.93333333333332,54.56666666666666,14.811111111111112
+42,CNN_GAP,Control,Extended,315,40,40,71.30558030799966,0.4254539906978607,82.4999988079071,82.69999999999999,80.86666666666666,1.8333333333333286,77.66388888888888,57.43333333333334,11.808333333333332

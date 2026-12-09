@@ -1,0 +1,7 @@
+Metric,Mean absolute difference,Maximum absolute difference,Matching runs,Total runs
+Clean accuracy (%),0.0,0.0,20,20
+Right 3px accuracy (%),0.0,0.0,20,20
+Right 3px drop (pp),0.0,0.0,20,20
+Mean shifted accuracy (%),0.0,0.0,20,20
+Worst shifted accuracy (%),0.0,0.0,20,20
+Mean prediction change (%),0.0,0.0,20,20

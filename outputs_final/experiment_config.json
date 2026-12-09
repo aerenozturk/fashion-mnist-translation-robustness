@@ -1,0 +1,40 @@
+{
+    "protocol_version": "E9-E10-v1",
+    "seeds": [
+        42,
+        123,
+        2026,
+        3407,
+        7777
+    ],
+    "split_seed": 42,
+    "architectures": [
+        "CNN",
+        "CNN_GAP",
+        "CNN_GAP_PLUS"
+    ],
+    "conditions": [
+        "Control",
+        "Augmented"
+    ],
+    "budgets": [
+        "Short",
+        "Extended"
+    ],
+    "short_epochs": 10,
+    "max_epochs": 40,
+    "patience": 2,
+    "batch_size": 64,
+    "evaluation_batch_size": 256,
+    "learning_rate": 0.001,
+    "augmentation_range": 3,
+    "max_test_shift": 6,
+    "tensorflow": "2.22.0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0",
+    "python": "3.12.3",
+    "devices": [
+        "PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')"
+    ]
+}

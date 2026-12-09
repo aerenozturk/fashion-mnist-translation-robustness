@@ -1,4 +1,4 @@
-# Spatial Translation Robustness of Neural Networks
+# Spatial Translation Robustness in Neural Networks
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.22.0-orange?logo=tensorflow)
@@ -6,9 +6,12 @@
 ![Hardware](https://img.shields.io/badge/Hardware-CPU-lightgrey)
 
 A reproducible, CPU-based study of how spatial translation affects fully connected
-and convolutional neural networks, and how translation augmentation and
-Global Average Pooling (GAP) affect their robustness. Eight experiments are
-organized into three executed Jupyter notebooks.
+and convolutional neural networks, and how architecture, translation augmentation,
+Global Average Pooling (GAP), and training duration affect robustness. Ten
+experiments are organized into four executed Jupyter notebooks.
+
+**Study status:** All E1–E10 experiments completed. The original course assignment
+is preserved separately from the exploratory extensions.
 
 ## Research questions
 
@@ -17,17 +20,20 @@ organized into three executed Jupyter notebooks.
 3. Can training with translated images reduce the accuracy loss?
 4. Do augmentation gains remain consistent across five random seeds?
 5. Can Global Average Pooling improve robustness without augmentation?
+6. Can a larger GAP-based CNN improve the accuracy–robustness trade-off at a similar parameter budget?
+7. Does increasing the maximum training duration from 10 to 40 epochs improve robustness?
 
 ## Key results
 
-- The original CNN lost 22.27 percentage points (pp), compared with 24.10 pp for the FCNN, after a three-pixel right shift. The paired bootstrap interval for the difference was [0.40, 3.27] pp, conditional on those trained models.
-- Across five seeds, matched translation augmentation increased right-shift accuracy by **17.72 ± 4.78 pp (FCNN)** and **20.15 ± 3.70 pp (CNN)**, with small mean clean-accuracy costs of 0.35 and 0.21 pp.
-- The augmented CNN achieved the highest mean shifted accuracy (82.12%) across 24 translation conditions.
-- CNN-GAP reduced trainable parameters from 12,411 to 315 (97.46% reduction). Its control version lost only 0.05 pp on average after a three-pixel right shift, but its clean accuracy was lower (79.89%).
-- All 12 reported seed-42 accuracy metrics from E6 were reproduced exactly in E7.
-- The original CNN advantage for the three-pixel shift did not hold on average in the new matched controls; robustness depends on the training protocol, seed and test condition.
+- In E1, a three-pixel right shift reduced FCNN accuracy by 24.10 pp and CNN accuracy by 22.27 pp. The 95% paired bootstrap interval for the difference was [0.40, 3.27] pp, conditional on the original trained models.
+- Across five seeds in E7, matched translation augmentation increased right-shift accuracy by **17.72 ± 4.78 pp (FCNN)** and **20.15 ± 3.69 pp (CNN)**, with small mean clean-accuracy costs of 0.35 and 0.21 pp.
+- CNN-GAP uses only **315 parameters**, 97.46% fewer than CNN. Longer training improved its clean and mean shifted accuracies but did not uniformly improve worst-condition accuracy.
+- In E9–E10, augmented CNN-GAP+ achieved **84.89 ± 3.12% mean shifted accuracy** and **75.05 ± 7.47% mean worst-condition accuracy**, the highest means among the multi-seed configurations tested.
+- Augmented CNN achieved the highest multi-seed clean accuracy (91.11 ± 0.46%, extended budget) and right-shift accuracy (87.31 ± 0.73%, short budget).
+- CNN-GAP+ has only 1.22% more parameters than CNN. With augmentation and extended training, its mean worst-condition accuracy improved by 16.59 pp relative to CNN, at a clean-accuracy cost of 3.30 pp. The robustness advantage occurred in four of five seeds.
+- All 12 reported E6 accuracy metrics were reproduced in E7; all 120 E7–E8 metrics checked in E9–E10 matched within numerical tolerance.
 
-![Multi-seed accuracy comparison](outputs_advanced/multiseed_accuracy_comparison.png)
+![Final accuracy comparison](outputs_final/final_accuracy_comparison.png)
 
 ## Experiment map
 
@@ -41,6 +47,8 @@ organized into three executed Jupyter notebooks.
 | E6 | Matched translation augmentation | Extended |
 | E7 | Five-seed replication | [Advanced](ML_Project_2_Advanced_Experiments.ipynb) |
 | E8 | Global Average Pooling | Advanced |
+| E9 | Similar-parameter architecture comparison | [Last experiments](ML_Project_2_Last_Experiments.ipynb) |
+| E10 | Extended training (10 vs. 40 epoch budgets) | Last experiments |
 
 ## Dataset and preprocessing
 
@@ -72,22 +80,26 @@ The official test set is not used for training or validation.
 | FCNN | Flatten → Dense(16, ReLU) → Dense(3, softmax) | 12,611 |
 | CNN | Conv2D(24, 3 × 3, ReLU, valid) → MaxPooling2D(2 × 2) → Flatten → Dense(3, softmax) | 12,411 |
 | CNN-GAP (E8) | Conv2D(24, 3 × 3, ReLU, valid) → MaxPooling2D(2 × 2) → GlobalAveragePooling2D → Dense(3, softmax) | 315 |
+| CNN-GAP+ (E9) | Conv2D(24, 3 × 3, ReLU, valid) → MaxPooling2D(2 × 2) → Conv2D(56, 3 × 3, ReLU, valid) → GlobalAveragePooling2D → Dense(3, softmax) | 12,563 |
 
 The FCNN and CNN have similar parameter counts, reducing one source of
 model-capacity differences. CNN-GAP is a deliberately smaller architecture;
-its comparison is not parameter-matched. Parameter counts do not guarantee
-equivalent computational cost or learning capacity.
+its comparison is not parameter-matched. CNN-GAP+ has 152 more parameters
+than CNN (+1.22%), but introduces an extra convolution and changes the
+receptive field. It is an alternative architecture, not an isolated pooling
+ablation. Parameter counts do not guarantee equivalent computational cost or
+learning capacity.
 
 | Training setting | Value |
 |---|---|
 | Optimizer | Adam |
 | Learning rate | 0.001 |
 | Batch size | 64 |
-| Maximum epochs | 10 |
+| Maximum epochs | 10 (E1–E8); 10 and 40 budgets (E9–E10) |
 | Early stopping | Validation loss, patience 2 |
 | Restore best weights | True |
 | Loss | Sparse categorical crossentropy |
-| Random seeds | 42 (E1–E6); 42, 123, 2026, 3407, 7777 (E7–E8) |
+| Random seeds | 42 (E1–E6); 42, 123, 2026, 3407, 7777 (E7–E10) |
 | Split seed | 42 |
 | Environment | TensorFlow 2.22.0, CPU |
 
@@ -268,7 +280,7 @@ Values are mean ± sample standard deviation in percentage points.
 | Architecture | Clean change | Right +3 px gain | Mean shifted gain | Right +3 px improved |
 |---|---:|---:|---:|---:|
 | FCNN | -0.35 ± 0.44 | +17.72 ± 4.78 | +11.36 ± 2.98 | 5/5 seeds |
-| CNN | -0.21 ± 0.22 | +20.15 ± 3.70 | +9.46 ± 0.68 | 5/5 seeds |
+| CNN | -0.21 ± 0.22 | +20.15 ± 3.69 | +9.47 ± 0.68 | 5/5 seeds |
 | CNN-GAP | -0.95 ± 0.70 | +0.50 ± 0.53 | +1.81 ± 0.68 | 4/5 seeds |
 
 ![Paired augmentation gains](outputs_advanced/paired_augmentation_gains.png)
@@ -287,7 +299,7 @@ right-shift accuracy, a mean drop of just 0.05 pp. Relative to the standard
 CNN control, GAP improves right-shift accuracy by 12.67 pp and mean shifted
 accuracy by 2.21 pp, but reduces clean accuracy by 11.08 pp.
 
-With augmentation, CNN-GAP achieves the best mean worst-condition accuracy
+Among E7–E8 configurations, with augmentation, CNN-GAP achieves the best mean worst-condition accuracy
 (62.99%), whereas the augmented standard CNN achieves the highest mean
 shifted accuracy (82.12%) and right-shift accuracy (87.31%). A negative
 right-shift drop for augmented CNN-GAP means its shifted accuracy exceeds
@@ -307,70 +319,141 @@ model capacity. Inference latency and deployment performance were not measured.
 - [Seed-42 replication check](outputs_advanced/seed42_replication_check.csv)
 - [Experiment configuration](outputs_advanced/experiment_config.json)
 
-## Conclusion and limitations
+## E9–E10. Similar-parameter architecture comparison and extended training
 
-Translation robustness depends on both architecture and training data.
-Translation augmentation provides consistent improvements for FCNN and CNN
-across the five tested seeds, with small average clean-accuracy costs.
-CNN-GAP provides strong robustness with far fewer parameters, but sacrifices
-clean accuracy. The augmented standard CNN offers the highest mean shifted
-accuracy in this study, while augmented CNN-GAP has the highest mean
-worst-condition accuracy.
+The final notebook trains CNN, CNN-GAP and CNN-GAP+ under control and augmented
+conditions, using the same five seeds, data split, fixed sample ordering,
+augmentation strategy and validation-loss early stopping as E7–E8. Each run
+uses a maximum of 40 epochs and patience 2. Two checkpoints are selected from
+the same training trajectory: the best validation-loss checkpoint within the
+first 10 epochs (Short), and the best checkpoint from the entire run (Extended).
+Early stopping can make both checkpoints identical. The test set is never used
+for checkpoint selection.
 
-The study uses three classes, three small architectures, a fixed data split
-and five seeds in the advanced experiment. The original bootstrap quantifies
-test-image uncertainty conditional on fixed trained weights; the multi-seed
-standard deviations describe training-run variability, not confidence
-intervals. The same test images are reused across conditions and exploratory
-experiments, so the results are not independent holdout validation. Boundary
-clipping can remove image information. GAP is not parameter-matched, and
-its training may not have converged within the ten-epoch budget. Model size
-does not directly measure inference speed.
+This produces 30 training runs, 60 evaluated checkpoints, 1,500 model-condition
+evaluations and 4,500,000 image predictions. The 60 checkpoint files are saved
+for inference, not for resuming optimizer state. Per-run CSV files allow completed
+runs to be skipped when restarting the notebook.
 
-Future work includes parameter-matched GAP comparisons, longer validation-led
-training, boundary-loss analysis and evaluation on independent data.
+### Final multi-seed results
 
-## Repository structure
+All values are mean ± sample standard deviation over five seeds. The mean shifted
+accuracy averages all 24 nonzero translation conditions equally. Worst shifted
+accuracy is the minimum over those conditions for each seed, then averaged across
+seeds; it is not the minimum over all seeds and conditions. Accuracy drop is clean
+minus right-shift accuracy, so a negative value means higher shifted accuracy.
 
-```text
-.
-├── ML_Project_2_Spatial_Robustness.ipynb  # Original executed assignment
-├── ML_Project_2_Extended_Experiments.ipynb # Executed E2–E6 notebook
-├── ML_Project_2_Advanced_Experiments.ipynb # Executed E7–E8 notebook
-├── outputs/                              # Original models, CSVs and PNGs
-├── outputs_extended/                     # Extended models, CSVs, PNGs and PDFs
-├── outputs_advanced/                     # 30 models, histories, CSVs and figures
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+| Architecture | Training | Budget | Clean (%) | Right +3 px (%) | Drop (pp) | Mean shifted (%) | Worst shifted (%) |
+|---|---|---|---:|---:|---:|---:|---:|
+| CNN | Control | Short | 90.97 ± 0.47 | 67.17 ± 3.70 | 23.80 ± 4.11 | 72.66 ± 0.66 | 37.99 ± 1.72 |
+| CNN | Control | Extended | 90.99 ± 0.49 | 67.37 ± 4.32 | 23.62 ± 4.72 | 72.70 ± 0.82 | 38.49 ± 2.21 |
+| CNN | Augmented | Short | 90.76 ± 0.37 | 87.31 ± 0.73 | 3.45 ± 0.87 | 82.12 ± 0.60 | 56.48 ± 4.37 |
+| CNN | Augmented | Extended | 91.11 ± 0.46 | 87.27 ± 0.73 | 3.83 ± 0.94 | 82.42 ± 0.75 | 58.46 ± 4.79 |
+| CNN-GAP | Control | Short | 79.89 ± 0.49 | 79.84 ± 0.76 | 0.05 ± 0.86 | 74.87 ± 0.18 | 58.56 ± 3.85 |
+| CNN-GAP | Control | Extended | 83.21 ± 0.38 | 81.73 ± 0.71 | 1.49 ± 0.72 | 78.24 ± 0.54 | 57.21 ± 3.28 |
+| CNN-GAP | Augmented | Short | 78.94 ± 0.76 | 80.34 ± 0.56 | -1.40 ± 0.59 | 76.68 ± 0.72 | 62.99 ± 2.07 |
+| CNN-GAP | Augmented | Extended | 82.67 ± 0.30 | 82.86 ± 0.36 | -0.19 ± 0.30 | 80.13 ± 0.52 | 69.22 ± 2.96 |
+| CNN-GAP+ | Control | Short | 86.32 ± 0.21 | 59.79 ± 5.36 | 26.53 ± 5.43 | 72.27 ± 0.99 | 36.37 ± 1.56 |
+| CNN-GAP+ | Control | Extended | 88.90 ± 0.40 | 58.93 ± 4.97 | 29.97 ± 5.00 | 74.77 ± 0.56 | 36.51 ± 1.34 |
+| CNN-GAP+ | Augmented | Short | 86.52 ± 0.79 | 85.65 ± 0.98 | 0.87 ± 0.59 | 82.68 ± 1.95 | 71.20 ± 4.97 |
+| CNN-GAP+ | Augmented | Extended | 87.81 ± 1.46 | 86.67 ± 1.44 | 1.13 ± 0.34 | 84.89 ± 3.12 | 75.05 ± 7.47 |
 
-The extended notebook loads `outputs/FCNN.keras`, `outputs/CNN.keras` and
-`outputs/accuracy_results.csv` to verify the baseline. Its outputs are stored
-separately so the original experiment is preserved. The advanced notebook
-trains fresh models and stores them in `outputs_advanced/models/` with their
-training histories in `outputs_advanced/histories/`.
+![Final translation sensitivity](outputs_final/final_translation_sensitivity.png)
 
-## Reproduce the experiments
+### E9. Similar-parameter CNN-GAP+
 
-```bash
-git clone https://github.com/aerenozturk/fashion-mnist-translation-robustness.git
-cd fashion-mnist-translation-robustness
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-jupyter lab
-```
+CNN-GAP+ uses 12,563 parameters, compared with 12,411 for CNN and 315 for
+CNN-GAP. In the augmented, extended-budget setting, the paired differences
+(CNN-GAP+ minus CNN) are:
 
-Open the original notebook first, then the extended notebook, and finally
-the advanced notebook. The notebooks
-include executed outputs, and the saved models allow the baseline to be reused.
-Fashion-MNIST is downloaded automatically through Keras. A GPU is not required.
-The advanced execution used Python 3.12.3, TensorFlow 2.22.0, NumPy 2.3.5,
-pandas 2.3.3 and scikit-learn 1.8.0 on CPU. See the saved configuration for
-experiment settings. Running the notebooks again can overwrite generated outputs in their respective
-folders. Results and training times may vary across environments.
+| Metric | Mean ± SD difference (pp) |
+|---|---:|
+| Clean accuracy | -3.30 ± 1.73 |
+| Right +3 px accuracy | -0.60 ± 1.77 |
+| Mean shifted accuracy | +2.47 ± 3.78 |
+| Worst shifted accuracy | +16.59 ± 11.32 |
+| Mean prediction change rate | -6.84 ± 2.78 |
+
+CNN-GAP+ improves both mean shifted and worst shifted accuracy in four of five
+seeds relative to CNN; seed 7777 is the exception. Without augmentation,
+CNN-GAP+ loses 29.97 pp after a three-pixel right shift under the extended
+budget. This shows that an extra convolution and GAP do not automatically
+provide translation invariance. Compared with the smaller augmented CNN-GAP,
+the extended CNN-GAP+ improves clean accuracy by 5.13 pp and mean shifted
+accuracy by 4.75 pp. These are architecture-level comparisons, not evidence
+that GAP alone or parameter count alone explains the effects.
+
+![Accuracy–robustness trade-off](outputs_final/accuracy_robustness_tradeoff.png)
+
+### E10. Extended training
+
+Paired mean gains (Extended minus Short), in percentage points:
+
+| Architecture | Training | Clean gain | Mean shifted gain | Worst shifted gain |
+|---|---|---:|---:|---:|
+| CNN | Control | +0.03 | +0.04 | +0.50 |
+| CNN | Augmented | +0.35 | +0.30 | +1.98 |
+| CNN-GAP | Control | +3.33 | +3.36 | -1.35 |
+| CNN-GAP | Augmented | +3.73 | +3.45 | +6.23 |
+| CNN-GAP+ | Control | +2.58 | +2.49 | +0.14 |
+| CNN-GAP+ | Augmented | +1.29 | +2.20 | +3.85 |
+
+All ten CNN-GAP runs reached epoch 40 and selected epoch 40 by validation
+loss. Both clean and mean shifted accuracy improved in all five seeds for
+both CNN-GAP conditions, but worst-condition accuracy decreased on average
+for its control condition. The standard CNN benefited less from the larger
+training budget. Nine of ten CNN-GAP+ runs reached epoch 40; one augmented
+run stopped at epoch 4. These observations indicate architecture-dependent
+training behavior, not proof of convergence or of the optimal epoch budget.
+
+![Validation convergence (seed 42)](outputs_final/training_convergence.png)
+
+### Reproducibility and saved outputs
+
+The 20 short-budget CNN and CNN-GAP checkpoints were compared with the E7–E8
+results using six metrics per run. All 120 values matched within numerical
+tolerance (maximum absolute difference recorded as zero). This demonstrates
+numerical reproducibility in the current environment, not independent
+validation on a new dataset.
+
+- [Final per-checkpoint results](outputs_final/individual_results.csv)
+- [Complete final translation grid](outputs_final/translation_grid.csv)
+- [Final multi-seed summary](outputs_final/final_multiseed_summary_formatted.csv)
+- [E9 paired architecture differences](outputs_final/e9_architecture_differences.csv)
+- [E10 paired training-budget gains](outputs_final/e10_extended_training_gains.csv)
+- [Epoch summary](outputs_final/epoch_summary.csv)
+- [Replication summary](outputs_final/replication_summary.csv)
+- [Final experiment configuration](outputs_final/experiment_config.json)
+- [Full numerical report](outputs_final/final_summary.txt)
+
+## Overall comparison and conclusions
+
+| Objective (multi-seed means) | Configuration | Result |
+|---|---|---:|
+| Highest clean accuracy | CNN, augmented, extended | 91.11% |
+| Highest right +3 px accuracy | CNN, augmented, short | 87.31% |
+| Highest mean shifted accuracy | CNN-GAP+, augmented, extended | 84.89% |
+| Highest mean worst-condition accuracy | CNN-GAP+, augmented, extended | 75.05% |
+| Highest mean shifted accuracy without augmentation | CNN-GAP, control, extended | 78.24% |
+| Fewest parameters | CNN-GAP | 315 |
+
+Translation robustness depends jointly on architecture, training data and
+training duration. Translation augmentation consistently improved FCNN and CNN
+robustness across the tested seeds. Small CNN-GAP models offer a parameter-efficient
+alternative but have lower absolute accuracy; longer training improves their
+performance. The augmented extended CNN-GAP+ offers the strongest average
+robustness over the tested shifts, while augmented CNN retains the strongest
+clean accuracy. No single configuration dominates every metric.
+
+## Limitations
+
+- Only three Fashion-MNIST classes, four small architectures, a fixed split and five training seeds are considered.
+- The original paired bootstrap quantifies test-image uncertainty conditional on fixed trained weights. Multi-seed SDs measure run variability, not confidence intervals.
+- The same official test images are repeatedly reused in exploratory comparisons. An independent holdout is needed to validate architecture selection and generalization.
+- Zero-filled integer translation can discard boundary information. Position changes and clipping are not isolated in these experiments.
+- CNN-GAP+ changes depth and receptive field as well as pooling; similar parameter counts do not control for computation or capacity completely.
+- All small CNN-GAP runs selected epoch 40. Convergence beyond the tested training budget is unresolved.
+- Model parameter count is not a measurement of inference latency, memory use or deployment throughput.
 
 ## References
 
@@ -383,11 +466,7 @@ folders. Results and training times may vary across environments.
 
 ## Author
 
-**Ahmet Eren Ozturk**  
-AI & Robotics Engineer | MSc Artificial Intelligence and Robotics  
-Czestochowa University of Technology, Poland
+**Eren Ozturk** 
 
+[Linkedin: Eren Ozturk](https://www.linkedin.com/in/erenozturk116/)
 [GitHub: aerenozturk](https://github.com/aerenozturk)
-
-Developed as part of the Machine Learning course (2026) and extended into
-an exploratory robustness study.

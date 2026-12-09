@@ -1,0 +1,85 @@
+FINAL EXPERIMENT REPORT — E9 AND E10
+======================================================================
+Random seeds: [42, 123, 2026, 3407, 7777]
+Training runs: 30
+Evaluated checkpoints: 60
+Test conditions: 1500
+Image predictions: 4,500,000
+
+MODEL ARCHITECTURES
+Architecture  Parameters
+         CNN       12411
+     CNN_GAP         315
+CNN_GAP_PLUS       12563
+
+FINAL MULTI-SEED RESULTS
+                                Clean accuracy (%) Right 3px accuracy (%) Right 3px drop (pp) Mean shifted accuracy (%) Worst shifted accuracy (%) Mean prediction change (%)
+Architecture Condition Budget                                                                                                                                                
+CNN          Control   Short          90.97 ± 0.47           67.17 ± 3.70        23.80 ± 4.11              72.66 ± 0.66               37.99 ± 1.72               25.32 ± 0.81
+                       Extended       90.99 ± 0.49           67.37 ± 4.32        23.62 ± 4.72              72.70 ± 0.82               38.49 ± 2.21               25.38 ± 0.94
+             Augmented Short          90.76 ± 0.37           87.31 ± 0.73         3.45 ± 0.87              82.12 ± 0.60               56.48 ± 4.37               14.29 ± 0.74
+                       Extended       91.11 ± 0.46           87.27 ± 0.73         3.83 ± 0.94              82.42 ± 0.75               58.46 ± 4.79               14.40 ± 0.90
+CNN_GAP      Control   Short          79.89 ± 0.49           79.84 ± 0.76         0.05 ± 0.86              74.87 ± 0.18               58.56 ± 3.85               13.74 ± 1.10
+                       Extended       83.21 ± 0.38           81.73 ± 0.71         1.49 ± 0.72              78.24 ± 0.54               57.21 ± 3.28               10.62 ± 0.98
+             Augmented Short          78.94 ± 0.76           80.34 ± 0.56        -1.40 ± 0.59              76.68 ± 0.72               62.99 ± 2.07               13.23 ± 1.29
+                       Extended       82.67 ± 0.30           82.86 ± 0.36        -0.19 ± 0.30              80.13 ± 0.52               69.22 ± 2.96                9.30 ± 1.00
+CNN_GAP_PLUS Control   Short          86.32 ± 0.21           59.79 ± 5.36        26.53 ± 5.43              72.27 ± 0.99               36.37 ± 1.56               21.32 ± 1.29
+                       Extended       88.90 ± 0.40           58.93 ± 4.97        29.97 ± 5.00              74.77 ± 0.56               36.51 ± 1.34               20.38 ± 0.55
+             Augmented Short          86.52 ± 0.79           85.65 ± 0.98         0.87 ± 0.59              82.68 ± 1.95               71.20 ± 4.97                8.37 ± 1.77
+                       Extended       87.81 ± 1.46           86.67 ± 1.44         1.13 ± 0.34              84.89 ± 3.12               75.05 ± 7.47                7.57 ± 2.23
+
+E9: ARCHITECTURE COMPARISON
+                                              Clean accuracy (%)        Right 3px accuracy (%)        Right 3px drop (pp)        Mean shifted accuracy (%)        Worst shifted accuracy (%)         Mean prediction change (%)       
+                                                            mean    std                   mean    std                mean    std                      mean    std                       mean     std                       mean    std
+Comparison                 Condition Budget                                                                                                                                                                                           
+CNN_GAP_PLUS minus CNN     Augmented Extended             -3.300  1.731                 -0.600  1.771              -2.700  1.176                     2.465  3.778                     16.593  11.320                     -6.836  2.777
+                                     Short                -4.240  0.608                 -1.660  1.578              -2.580  1.257                     0.557  2.525                     14.720   8.737                     -5.924  2.389
+                           Control   Extended             -2.093  0.686                 -8.440  3.202               6.347  3.555                     2.063  0.835                     -1.973   1.395                     -5.002  0.902
+                                     Short                -4.647  0.434                 -7.373  8.039               2.727  8.321                    -0.386  0.868                     -1.613   2.020                     -3.990  1.721
+CNN_GAP_PLUS minus CNN_GAP Augmented Extended              5.133  1.308                  3.813  1.286               1.320  0.402                     4.754  2.757                      5.833   7.165                     -1.731  2.806
+                                     Short                 7.580  1.043                  5.313  0.951               2.267  1.044                     5.999  1.510                      8.207   4.129                     -4.862  2.439
+                           Control   Extended              5.687  0.634                -22.793  4.810              28.480  5.104                    -3.471  0.627                    -20.693   3.263                      9.754  1.100
+                                     Short                 6.433  0.647                -20.047  4.910              26.480  5.434                    -2.600  0.960                    -22.187   2.569                      7.581  2.182
+
+E10: EXTENDED TRAINING
+                       Clean accuracy (%)        Right 3px accuracy (%)        Right 3px drop (pp)        Mean shifted accuracy (%)        Worst shifted accuracy (%)        Mean prediction change (%)        Best epoch         Best validation loss       
+                                     mean    std                   mean    std                mean    std                      mean    std                       mean    std                       mean    std       mean     std                 mean    std
+Architecture Condition                                                                                                                                                                                                                                       
+CNN          Augmented              0.347  0.387                 -0.040  0.324               0.387  0.583                     0.296  0.397                      1.980  1.785                      0.112  0.401        9.2   5.762               -0.004  0.002
+             Control                0.027  0.037                  0.207  0.795              -0.180  0.782                     0.043  0.213                      0.500  0.959                      0.064  0.208        1.4   1.949               -0.000  0.001
+CNN_GAP      Augmented              3.733  0.523                  2.520  0.535               1.213  0.434                     3.449  0.247                      6.227  2.180                     -3.932  0.601       30.0   0.000               -0.101  0.005
+             Control                3.327  0.434                  1.887  0.522               1.440  0.247                     3.362  0.501                     -1.353  2.564                     -3.121  0.588       30.0   0.000               -0.105  0.010
+CNN_GAP_PLUS Augmented              1.287  0.867                  1.020  0.782               0.267  0.664                     2.204  1.332                      3.853  3.275                     -0.801  0.650       24.0  13.416               -0.043  0.025
+             Control                2.580  0.485                 -0.860  6.864               3.440  6.578                     2.491  0.813                      0.140  1.390                     -0.947  1.110       30.0   0.000               -0.053  0.016
+
+EPOCH AND CONVERGENCE ANALYSIS
+                                Epochs run                 Best epoch                 Training time (s)                           Best validation loss                     
+                                      mean     std min max       mean     std min max              mean     std      min      max                 mean    std    min    max
+Architecture Condition Budget                                                                                                                                              
+CNN          Augmented Extended       21.2   5.762  14  28       19.2   5.762  12  26            35.050   7.895   26.559   44.640                0.192  0.004  0.188  0.198
+                       Short          10.0   0.000  10  10       10.0   0.000  10  10            16.916   1.127   16.244   18.906                0.196  0.003  0.194  0.201
+             Control   Extended       12.2   3.271   8  16       10.2   3.271   6  14            20.732   6.003   13.579   27.928                0.190  0.007  0.183  0.198
+                       Short           9.6   0.894   8  10        8.8   1.643   6  10            16.272   1.873   13.464   18.740                0.190  0.007  0.184  0.198
+CNN_GAP      Augmented Extended       40.0   0.000  40  40       40.0   0.000  40  40            62.896   1.442   60.826   64.227                0.425  0.005  0.420  0.432
+                       Short          10.0   0.000  10  10       10.0   0.000  10  10            16.296   0.778   15.544   17.589                0.526  0.010  0.514  0.537
+             Control   Extended       40.0   0.000  40  40       40.0   0.000  40  40            64.257   4.070   61.157   71.306                0.414  0.009  0.404  0.425
+                       Short          10.0   0.000  10  10       10.0   0.000  10  10            16.331   1.167   15.635   18.388                0.519  0.009  0.510  0.531
+CNN_GAP_PLUS Augmented Extended       32.8  16.100   4  40       32.4  16.994   2  40            85.931  41.735   11.355  107.819                0.262  0.053  0.231  0.356
+                       Short           8.8   2.683   4  10        8.4   3.578   2  10            23.507   6.903   11.239   27.934                0.305  0.030  0.283  0.356
+             Control   Extended       40.0   0.000  40  40       40.0   0.000  40  40           104.810   2.770  101.500  107.761                0.234  0.006  0.227  0.242
+                       Short          10.0   0.000  10  10       10.0   0.000  10  10            26.816   1.226   25.598   28.789                0.287  0.016  0.272  0.315
+
+REPRODUCIBILITY CHECK
+                    Metric  Mean absolute difference  Maximum absolute difference  Matching runs  Total runs
+        Clean accuracy (%)                       0.0                          0.0             20          20
+    Right 3px accuracy (%)                       0.0                          0.0             20          20
+       Right 3px drop (pp)                       0.0                          0.0             20          20
+ Mean shifted accuracy (%)                       0.0                          0.0             20          20
+Worst shifted accuracy (%)                       0.0                          0.0             20          20
+Mean prediction change (%)                       0.0                          0.0             20          20
+
+BEST MEAN PERFORMANCE
+Clean accuracy (%): 91.11 | ('CNN', 'Augmented', 'Extended')
+Right 3px accuracy (%): 87.31 | ('CNN', 'Augmented', 'Short')
+Mean shifted accuracy (%): 84.89 | ('CNN_GAP_PLUS', 'Augmented', 'Extended')
+Worst shifted accuracy (%): 75.05 | ('CNN_GAP_PLUS', 'Augmented', 'Extended')
