@@ -1,0 +1,1 @@
+CNN achieved higher original accuracy (90.90%). CNN had the smaller accuracy drop (22.27 pp); this supports the hypothesis. Pair 1, with true class Shirt, shows FCNN: Shirt → T-shirt/top; CNN: Shirt → Shirt. Unlike the aggregate accuracy table, this pair reveals how the individual model predictions respond to the same image shift.

@@ -1,0 +1,4 @@
+Filtered test index,True class,FCNN original,CNN original,FCNN shifted,CNN shifted
+2,Shirt,Shirt,Shirt,T-shirt/top,Shirt
+0,Ankle boot,Ankle boot,Ankle boot,Ankle boot,Ankle boot
+5,Shirt,Shirt,Shirt,Ankle boot,T-shirt/top

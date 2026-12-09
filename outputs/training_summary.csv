@@ -1,0 +1,3 @@
+Model,Parameters,Epochs run,Best epoch,Validation accuracy at best epoch (%),Training time (s)
+FCNN,12611,6,4,90.30555486679077,2.281882728013443
+CNN,12411,8,6,91.13888740539551,8.014723858010257

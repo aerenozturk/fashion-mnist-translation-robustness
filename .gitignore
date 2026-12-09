@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Archives and logs
+*.zip
+*.log
+
+# Dataset cache
+data/
+datasets/
+.keras/
+
